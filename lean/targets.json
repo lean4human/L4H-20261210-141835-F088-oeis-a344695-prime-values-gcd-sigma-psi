@@ -24,6 +24,30 @@
           "value": "该猜想给出适用于整个数列的素数取值判据。原条目记载 $5$ 首次出现的下标为 $366025$。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one starts the sequence and gives a(1) = 1 by the empty prime-factor products. Index zero is excluded by the witness condition. The even prime two is covered by the conjectured exclusion.",
+        "correspondence": {
+          "conclusion": "The target asserts an equivalence between occurrence at a positive index and oddness of the prime candidate.",
+          "correspondence": "The guarded equivalence is the pointwise formulation of the source set equality. Both inclusions are present and the witness can be any positive index.",
+          "definitions": "The source uses the positive divisor sum, Dedekind psi and their gcd. The Lean quotient of finite products is exact on the positive domain.",
+          "hypotheses": "For each natural prime q, occurrence means some positive natural n with gcd value q.",
+          "reviewer": "site-review-sgyU4JAKyZbPn_QSe5gnHNB8AEW2JEDOHZi4oNm7ohg",
+          "scope": "The conclusion classifies prime values. Minimum-index, composite-value and square-index questions have their own scope.",
+          "source_statement": "A344695 COMMENTS paragraph 4 conjectures equality between the primes occurring in the sequence and A065091, the odd primes."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines psi locally from natural prime factors. The separately cited TrureTuring module supplies the archived settlement.",
+        "domains": "The variables q and n are naturals. Nat.Prime guards q and 1 ≤ n restricts existential sequence indices.",
+        "evidence": {
+          "audit_sha256": "73683c41351646779ed427397b28159fd3ddb632607a8152ac5e42f5622722d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3a3c9e54a9ad6e0fdb49271eb76dc5f45ca7ac167174cb39479e9af4ba49ac19"
+        },
+        "nonvacuity": "The OEIS prefix gives a(2) = 3. The witness domain and the set of odd prime candidates are inhabited.",
+        "preparer": "site-publication-e1dda46105bc962625b6844789894bd36e8c71e1",
+        "reviewer": "site-review-sgyU4JAKyZbPn_QSe5gnHNB8AEW2JEDOHZi4oNm7ohg",
+        "source_sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614",
+        "target_digest": "046a0d190e8f466b6895547696b404ac432ec968805bd91c3951b7e6199b8fa1"
+      },
       "source": {
         "authors": [
           "Antti Karttunen",
@@ -35,7 +59,7 @@
         "revision": "e1dda46105bc962625b6844789894bd36e8c71e1",
         "sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "046a0d190e8f466b6895547696b404ac432ec968805bd91c3951b7e6199b8fa1"
     }
   }
