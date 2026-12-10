@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The candidate value $q$ is prime and the sequence index $n$ is a positive integer.",
+      "id": "positive-index",
+      "lean_fragment": "∃ n : ℕ, 1 ≤ n ∧ Nat.gcd (ArithmeticFunction.sigma 1 n) (a344695Psi n) = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\sigma(n)$ be the sum of its positive divisors",
+      "id": "divisor-sum",
+      "lean_fragment": "Nat.gcd (ArithmeticFunction.sigma 1 n) (a344695Psi n) = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\psi(n)=n\\prod_{p\\mid n,\\ p\\text{ prime}}(1+1/p)$ be the Dedekind psi function",
+      "id": "dedekind-psi",
+      "lean_fragment": "n * (n.primeFactors.prod fun p => p + 1) / n.primeFactors.prod id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(n)=\\gcd(\\sigma(n),\\psi(n))$.",
+      "id": "gcd-sequence",
+      "lean_fragment": "Nat.gcd (ArithmeticFunction.sigma 1 n) (a344695Psi n) = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every prime $q$, there exists a positive integer $n$ with $a(n)=q$ if and only if $q$ is odd.",
+      "id": "prime-values-equivalence",
+      "lean_fragment": "∀ q : ℕ, Nat.Prime q →\n    ((∃ n : ℕ, 1 ≤ n ∧ Nat.gcd (ArithmeticFunction.sigma 1 n) (a344695Psi n) = q) ↔\n      Odd q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e1dda46105bc962625b6844789894bd36e8c71e1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses both directions of the range statement for each natural prime and uses exact natural division to represent the Dedekind psi product at positive inputs.",
+      "credit": "The conjecture appears in the OEIS entry credited to Antti Karttunen and Peter Munn. The TrureTuring archive credits the later complete equivalence to D5.S3.Arith.Divisors.OeisA344695GcdSigmaPsiPrimes.result.",
+      "motivation": "The sequence takes the greatest common divisor of two classical arithmetic functions at each positive index. The conjecture asks which prime values ever occur across the full sequence.",
+      "statement": "For each positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors and let $\\psi(n)=n\\prod_{p\\mid n,\\ p\\text{ prime}}(1+1/p)$ be the Dedekind psi function. Set $a(n)=\\gcd(\\sigma(n),\\psi(n))$. Prove that for every prime $q$, there exists a positive integer $n$ with $a(n)=q$ if and only if $q$ is odd.",
+      "title": "The Karttunen–Munn conjecture on prime values of OEIS A344695"
+    },
+    "zh": {
+      "contribution": "Lean 对每个自然素数陈述取值条件和奇性的双向等价，并在正下标处用自然数精确除法表示戴德金函数的乘积。",
+      "credit": "猜想见署名 Antti Karttunen 与 Peter Munn 的 OEIS 条目。TrureTuring 档案将后续完整的双向证明登记于 D5.S3.Arith.Divisors.OeisA344695GcdSigmaPsiPrimes.result。",
+      "motivation": "数列在每个正整数下标处取两个经典算术函数的最大公约数。猜想要刻画整个数列中会出现哪些素数。",
+      "statement": "对每个正整数 $n$，令 $\\sigma(n)$ 为 $n$ 的所有正因子之和，令 $\\psi(n)=n\\prod_{p\\mid n,\\ p\\text{ 为素数}}(1+1/p)$ 为戴德金 $\\psi$ 函数。设 $a(n)=\\gcd(\\sigma(n),\\psi(n))$。证明对每个素数 $q$，存在正整数 $n$ 使 $a(n)=q$，当且仅当 $q$ 是奇数。",
+      "title": "OEIS A344695 素数取值的 Karttunen–Munn 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-141835-F088-oeis-a344695-prime-values-gcd-sigma-psi",
+  "review_scope": {
+    "boundary_cases": "Index one starts the sequence and gives a(1) = 1 by the empty prime-factor products. Index zero is excluded by the witness condition. The even prime two is covered by the conjectured exclusion.",
+    "correspondence": {
+      "conclusion": "The target asserts an equivalence between occurrence at a positive index and oddness of the prime candidate.",
+      "correspondence": "The guarded equivalence is the pointwise formulation of the source set equality. Both inclusions are present and the witness can be any positive index.",
+      "definitions": "The source uses the positive divisor sum, Dedekind psi and their gcd. The Lean quotient of finite products is exact on the positive domain.",
+      "hypotheses": "For each natural prime q, occurrence means some positive natural n with gcd value q.",
+      "reviewer": "site-review-sgyU4JAKyZbPn_QSe5gnHNB8AEW2JEDOHZi4oNm7ohg",
+      "scope": "The conclusion classifies prime values. Minimum-index, composite-value and square-index questions have their own scope.",
+      "source_statement": "A344695 COMMENTS paragraph 4 conjectures equality between the primes occurring in the sequence and A065091, the odd primes."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines psi locally from natural prime factors. The separately cited TrureTuring module supplies the archived settlement.",
+    "domains": "The variables q and n are naturals. Nat.Prime guards q and 1 ≤ n restricts existential sequence indices.",
+    "nonvacuity": "The OEIS prefix gives a(2) = 3. The witness domain and the set of odd prime candidates are inhabited.",
+    "preparer": "site-publication-e1dda46105bc962625b6844789894bd36e8c71e1",
+    "reviewer": "site-review-sgyU4JAKyZbPn_QSe5gnHNB8AEW2JEDOHZi4oNm7ohg",
+    "source_sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614",
+    "target_digest": "046a0d190e8f466b6895547696b404ac432ec968805bd91c3951b7e6199b8fa1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen",
+      "Peter Munn"
+    ],
+    "locator": "A344695, rev. 39 (as identified by the TrureTuring archive), COMMENTS, paragraph 4, “Conjecture: the set of primes that appear in the sequence is A065091 (the odd primes).” The sequence definition, OFFSET and FORMULA give the functions and the starting index.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry states the prime-values conjecture. The TrureTuring archive records a Lean proof of both directions in D5.S3.Arith.Divisors.OeisA344695GcdSigmaPsiPrimes.result.",
+    "revision": "e1dda46105bc962625b6844789894bd36e8c71e1",
+    "sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614"
+  },
+  "source_digest": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614",
+  "sources": {
+    "README.md": {
+      "sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Dedekind psi using the distinct prime divisors of a positive integer. -/\ndef a344695Psi (n : ℕ) : ℕ :=\n  n * (n.primeFactors.prod fun p => p + 1) / n.primeFactors.prod id\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, Nat.Prime q →\n    ((∃ n : ℕ, 1 ≤ n ∧ Nat.gcd (ArithmeticFunction.sigma 1 n) (a344695Psi n) = q) ↔\n      Odd q)\n",
+    "state": "preparing",
+    "target_digest": "046a0d190e8f466b6895547696b404ac432ec968805bd91c3951b7e6199b8fa1"
+  },
+  "target_id": "proposition"
+}
