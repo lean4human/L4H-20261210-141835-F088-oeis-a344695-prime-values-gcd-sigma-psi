@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-141835-F088-oeis-a344695-prime-values-gcd-sigma-psi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\sigma(n)$ be the sum of its positive divisors and let $\\psi(n)=n\\prod_{p\\mid n,\\ p\\text{ prime}}(1+1/p)$ be the Dedekind psi function. Set $a(n)=\\gcd(\\sigma(n),\\psi(n))$. Prove that for every prime $q$, there exists a positive integer $n$ with $a(n)=q$ if and only if $q$ is odd.",
+          "title": "The Karttunen–Munn conjecture on prime values of OEIS A344695",
+          "value": "The conjecture gives a uniform criterion for prime values across the sequence. The entry records $5$ first appearing at index $366025$."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $\\sigma(n)$ 为 $n$ 的所有正因子之和，令 $\\psi(n)=n\\prod_{p\\mid n,\\ p\\text{ 为素数}}(1+1/p)$ 为戴德金 $\\psi$ 函数。设 $a(n)=\\gcd(\\sigma(n),\\psi(n))$。证明对每个素数 $q$，存在正整数 $n$ 使 $a(n)=q$，当且仅当 $q$ 是奇数。",
+          "title": "OEIS A344695 素数取值的 Karttunen–Munn 猜想",
+          "value": "该猜想给出适用于整个数列的素数取值判据。原条目记载 $5$ 首次出现的下标为 $366025$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen",
+          "Peter Munn"
+        ],
+        "locator": "A344695, rev. 39 (as identified by the TrureTuring archive), COMMENTS, paragraph 4, “Conjecture: the set of primes that appear in the sequence is A065091 (the odd primes).” The sequence definition, OFFSET and FORMULA give the functions and the starting index.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry states the prime-values conjecture. The TrureTuring archive records a Lean proof of both directions in D5.S3.Arith.Divisors.OeisA344695GcdSigmaPsiPrimes.result.",
+        "revision": "e1dda46105bc962625b6844789894bd36e8c71e1",
+        "sha256": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614"
+      },
+      "state": "preparing",
+      "target_digest": "046a0d190e8f466b6895547696b404ac432ec968805bd91c3951b7e6199b8fa1"
+    }
+  }
 }
