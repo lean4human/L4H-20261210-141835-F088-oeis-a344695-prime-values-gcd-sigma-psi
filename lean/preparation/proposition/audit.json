@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial index one is allowed and index zero is outside the range under consideration.",
+      "clause": "positive-index",
+      "conclusion": "The occurrence condition only counts a sequence value when the index is at least one.",
+      "definitions": "The sequence index is a natural number and the displayed inequality restricts it to the positive naturals.",
+      "dependencies": "The lower endpoint is supplied by the first component of the OEIS offset. Lean uses the natural order.",
+      "hypotheses": "The predicate 1 ≤ n is imposed inside the witness and stands alongside the equality to q.",
+      "nonvacuity": "The printed prefix starts at index one and gives the occurrence of three at index two.",
+      "quantifiers": "For each candidate prime, the occurrence side chooses one natural index existentially.",
+      "scope_and_credit": "The condition preserves the positive indexing of the original entry for every candidate prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the divisor sum equals one, since the divisor set has the single element one.",
+      "clause": "divisor-sum",
+      "conclusion": "The divisor sum enters as the first argument of the greatest common divisor in the occurrence condition.",
+      "definitions": "ArithmeticFunction.sigma 1 sums the first powers of the natural divisors, which is the ordinary positive divisor sum.",
+      "dependencies": "Mathlib supplies ArithmeticFunction.sigma with exponent one, in agreement with OEIS A000203.",
+      "hypotheses": "The occurrence predicate only evaluates this definition for a positive sequence index.",
+      "nonvacuity": "Index two gives the divisor sum 1 + 2 = 3, matching the ordinary arithmetic function.",
+      "quantifiers": "The divisor sum is evaluated at the same witness n that is used for the Dedekind function.",
+      "scope_and_credit": "The first entry in the gcd is the divisor sum identified in the OEIS definition and the archive statement echo.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both prime-factor products are empty and equal one. The resulting value is one.",
+      "clause": "dedekind-psi",
+      "conclusion": "The quotient gives precisely n times the product in the source definition of Dedekind psi.",
+      "definitions": "Each factor (1 + 1/p) contributes p + 1 in the numerator and p in the denominator.",
+      "dependencies": "The argument uses the finite set n.primeFactors and ordinary finite product and division in Mathlib.",
+      "hypotheses": "For a positive n, the product of distinct prime divisors divides n, so the natural quotient is exact.",
+      "nonvacuity": "For n = 2 the numerator is 2 times 3 and the denominator is 2, giving the value three.",
+      "quantifiers": "The finite product ranges over each distinct prime divisor of the given positive n exactly once.",
+      "scope_and_credit": "OEIS identifies psi as A001615. Its Python listing and the archive echo describe the same quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index n = 1 both inputs to the gcd are one, giving the listed first term one.",
+      "clause": "gcd-sequence",
+      "conclusion": "The equality to q says that this gcd is the term of the sequence that witnesses occurrence.",
+      "definitions": "Nat.gcd is the greatest common divisor of the two natural arithmetic-function values.",
+      "dependencies": "The target relies on Mathlib natural gcd and the two arithmetic definitions already audited.",
+      "hypotheses": "The candidate equality uses the gcd at a witness constrained by 1 ≤ n.",
+      "nonvacuity": "At index two both inputs to the gcd are three, matching the second listed term.",
+      "quantifiers": "For each witness index, sigma and psi are both evaluated at that single index n.",
+      "scope_and_credit": "This equality is the occurrence predicate for the a(n) defined in OEIS A344695.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypothesis excludes zero, one and composite candidates. For q = 2 the oddness predicate is false and the claim requires nonoccurrence.",
+      "clause": "prime-values-equivalence",
+      "conclusion": "Occurrence of a prime forces oddness, and every odd prime occurs. Since two is the sole even prime, the first direction excludes two at every positive index.",
+      "definitions": "Nat.Prime restricts the candidate values to primes. Odd q expresses membership in the class of odd primes under that guard.",
+      "dependencies": "Mathlib supplies Nat.Prime and Odd. The conjecture uses its own gcd sequence and requires no imported settlement in Target.lean.",
+      "hypotheses": "Primality is the only condition on q before the equivalence. Each occurrence needs a positive witness index with no upper bound.",
+      "nonvacuity": "The printed prefix gives a(2) = 3, so both the prime domain and the occurrence condition have a source-supported example.",
+      "quantifiers": "The universal quantifier ranges over natural q, the prime guard follows it, and the existential quantifier is local to the left side of the equivalence.",
+      "scope_and_credit": "The source attributes the conjecture to the cited OEIS entry. The later archive theorem covers both implications. Minimum indices and composite values are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3a3c9e54a9ad6e0fdb49271eb76dc5f45ca7ac167174cb39479e9af4ba49ac19",
+  "repository": "lean4human/L4H-20261210-141835-F088-oeis-a344695-prime-values-gcd-sigma-psi",
+  "reviewer_operation": "site-review-sgyU4JAKyZbPn_QSe5gnHNB8AEW2JEDOHZi4oNm7ohg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The new target reproduces all of the conjecture in A344695 COMMENTS paragraph 4. The named arithmetic functions and initial index match the definition, OFFSET and formulas of the original. The set equality becomes a universal natural-prime guard followed by an equivalence between a positive-index occurrence and oddness. Its two directions exactly cover the two inclusions of the original set statement.",
+  "source_digest": "2a91554b80f24a7ddfe6b0a5dbbeee21f7b1718d4570086f1f87edf6ac28d614",
+  "target_id": "proposition"
+}
